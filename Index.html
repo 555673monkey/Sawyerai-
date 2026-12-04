@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>SAWYER AI</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">SAWYER<span>AI</span></div>
+  <p>CLASH ROYALE INTELLIGENCE</p>
+  <div id="status">● SYSTEM READY</div>
+</header>
+
+<main>
+<section class="panel">
+ <div class="section-title">BATTLE VISION</div>
+ <p class="muted">Upload a screenshot or try browser screen sharing.</p>
+ <input type="file" id="imageInput" accept="image/*">
+ <img id="preview" alt="Battle screenshot">
+ <div class="buttons">
+  <button id="analyzeImage">ANALYZE IMAGE</button>
+  <button class="secondary" id="shareScreen">SHARE SCREEN</button>
+ </div>
+ <video id="screenVideo" autoplay muted playsinline></video>
+ <button class="secondary" id="stopScreen">STOP SHARING</button>
+ <p id="screenStatus" class="muted">Screen capture is not active.</p>
+</section>
+
+<section class="panel">
+ <div class="section-title">BATTLE CONTROLS</div>
+ <div class="grid">
+  <div>
+   <label>Elixir</label>
+   <select id="elixir">
+    <option>10</option><option>9</option><option>8</option>
+    <option>7</option><option>6</option><option>5</option>
+    <option>4</option><option>3</option><option>2</option>
+    <option>1</option><option>0</option>
+   </select>
+  </div>
+  <div>
+   <label>Enemy lane</label>
+   <select id="lane">
+    <option value="left">Left</option>
+    <option value="right">Right</option>
+    <option value="middle">Middle</option>
+   </select>
+  </div>
+ </div>
+
+ <label>Enemy troop</label>
+ <select id="enemy">
+  <option value="Hog Rider">Hog Rider</option>
+  <option value="Giant">Giant</option>
+  <option value="Balloon">Balloon</option>
+  <option value="Mega Knight">Mega Knight</option>
+  <option value="Skeleton Army">Skeleton Army</option>
+  <option value="Minions">Minions</option>
+  <option value="Princess">Princess</option>
+  <option value="Unknown">Unknown</option>
+ </select>
+
+ <label>Enemy distance</label>
+ <select id="distance">
+  <option value="far">Far</option>
+  <option value="middle">Middle</option>
+  <option value="near">Near tower</option>
+ </select>
+</section>
+
+<section class="panel">
+ <div class="section-title">YOUR AVAILABLE CARDS</div>
+ <div class="card-grid" id="deck">
+  <label><input type="checkbox" value="Tesla" checked> Tesla · 4</label>
+  <label><input type="checkbox" value="Barbarians" checked> Barbarians · 5</label>
+  <label><input type="checkbox" value="Giant Snowball" checked> Snowball · 2</label>
+  <label><input type="checkbox" value="Bowler" checked> Bowler · 5</label>
+  <label><input type="checkbox" value="Arrows" checked> Arrows · 3</label>
+  <label><input type="checkbox" value="Fireball"> Fireball · 4</label>
+  <label><input type="checkbox" value="Mini P.E.K.K.A"> Mini P.E.K.K.A · 4</label>
+  <label><input type="checkbox" value="Musketeer"> Musketeer · 4</label>
+ </div>
+ <button id="manualAnalyze">GET BEST MOVE</button>
+</section>
+
+<section class="panel coach">
+ <div class="section-title">AI RECOMMENDATION</div>
+ <div id="move">WAITING FOR ANALYSIS</div>
+ <p id="reason">Your recommendation will appear here.</p>
+ <div class="arena">
+  <div class="river"></div>
+  <div class="bridge"></div>
+  <div id="placement">
+   <div class="circle"></div>
+   <div class="arrow">↑</div>
+  </div>
+  <div class="tower">YOUR TOWER</div>
+ </div>
+ <p id="placementText" class="muted">Suggested placement is illustrative.</p>
+ <button id="speak">🔊 READ MOVE ALOUD</button>
+</section>
+
+<section class="panel">
+ <div class="section-title">VISION AI SETTINGS</div>
+ <p class="muted">Connect a compatible vision API through your own backend. Never put private API keys in this webpage.</p>
+ <label>Backend analysis URL</label>
+ <input id="apiUrl" type="url" placeholder="https://your-server.example/analyze">
+ <button class="secondary" id="saveSettings">SAVE BACKEND URL</button>
+ <p class="muted" id="apiStatus">Vision AI is not connected.</p>
+</section>
+
+<section class="panel">
+ <div class="section-title">BATTLE HISTORY</div>
+ <div id="history" class="muted">No recommendations yet.</div>
+ <button class="secondary" id="clearHistory">CLEAR HISTORY</button>
+</section>
+</main>
+
+<footer>SAWYER AI · COACHING COMPANION</footer>
+<script src="script.js"></script>
+</body>
+</html>
