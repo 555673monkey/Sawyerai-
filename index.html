@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>SAWYER AI — Clash Royale Coach</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div><h1>⚡ SAWYER AI</h1><p class="sub">CLASH ROYALE LIVE COMPANION</p></div>
+    <span class="tag">BROWSER COACH</span>
+  </header>
+
+  <section class="panel">
+    <h2>1 · Connect Clash Royale screen</h2>
+    <p>Tap start, then choose a screen/source if your browser offers it. The browser must explicitly permit capture. Keep this page open; iOS may pause or stop capture when you switch apps.</p>
+    <div class="actions">
+      <button id="startShare">START SCREEN SHARE</button>
+      <button id="stopShare" class="secondary" disabled>STOP</button>
+      <button id="chooseShot" class="secondary">UPLOAD SCREENSHOT</button>
+      <input id="shotFile" type="file" accept="image/*" hidden>
+    </div>
+    <div class="status"><i id="shareDot" class="dot"></i><span id="shareStatus">Not connected</span></div>
+    <div class="stage" id="stage">
+      <div id="empty">Your shared screen or uploaded screenshot appears here.</div>
+      <video id="screenVideo" autoplay playsinline muted></video>
+      <img id="screenImage" alt="Selected Clash Royale screenshot">
+      <div id="targetMarker"></div>
+      <div id="targetLabel">SAWYER TARGET</div>
+    </div>
+    <p class="note warning" id="compatNote">Important: ordinary HTML cannot force iPhone to share another app. If Safari does not offer screen capture, this page cannot unlock it. Use screenshot upload or a native ReplayKit broadcast app.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2 · Live AI coach</h2>
+    <div class="recommendation" id="recommendation">Waiting for a gameplay frame…</div>
+    <div class="grid">
+      <div><span class="muted">Suggested card</span><strong id="cardName">—</strong></div>
+      <div><span class="muted">Confidence</span><strong id="confidence">—</strong></div>
+    </div>
+    <p id="reason" class="muted">Connect the backend to analyze screenshots. Recommendations are estimates; verify the arena before playing.</p>
+    <div class="actions">
+      <button id="analyzeNow" class="secondary">ANALYZE CURRENT FRAME</button>
+      <button id="voiceToggle" class="secondary">VOICE: ON</button>
+    </div>
+    <label for="context">Optional match context</label>
+    <textarea id="context" rows="3" placeholder="Your deck, elixir estimate, opponent cards already seen…"></textarea>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary>Backend connection</summary>
+      <p class="muted">Enter the HTTPS address of your deployed SAWYER server. Do not put your OpenAI API key here; it belongs only in the server environment.</p>
+      <label for="backendUrl">Backend URL</label>
+      <input id="backendUrl" type="url" placeholder="https://your-sawyer-server.example">
+      <button id="saveSettings" class="secondary">SAVE BACKEND URL</button>
+      <p id="backendStatus" class="muted">Backend not checked.</p>
+    </details>
+  </section>
+
+  <section class="panel limitation">
+    <h2>What this browser version can and cannot do</h2>
+    <ul>
+      <li>Can preview a screen stream only if the browser and iOS expose one.</li>
+      <li>Can send sampled frames to your configured vision backend.</li>
+      <li>Can show a target marker inside this SAWYER webpage.</li>
+      <li>Cannot draw over Clash Royale, keep a transparent HUD above it, or tap/play the game.</li>
+      <li>Does not guarantee that iPhone Safari can capture Clash Royale while it is in the foreground.</li>
+    </ul>
+  </section>
+  <footer>SAWYER AI is an independent coaching prototype and is not affiliated with Supercell.</footer>
+</main>
+<script src="/script.js"></script>
+</body>
+</html>
